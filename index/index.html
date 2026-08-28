@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈佳妮 - 个人简历</title>
+    <style>
+        :root {
+            --bg: #faf5ff;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #4c1d95;
+            --text-muted: #7c6a92;
+            --primary: #a78bfa;
+            --primary-light: #f3e8ff;
+            --secondary: #f0abfc;
+            --secondary-light: #fdf4ff;
+            --border: #e9d5ff;
+            --shadow: 0 4px 15px rgba(167, 139, 250, 0.15);
+            --shadow-hover: 0 8px 25px rgba(167, 139, 250, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #221a30;
+            --card-bg: #2e2340;
+            --nav-bg: rgba(46, 35, 64, 0.9);
+            --text-main: #f3e8ff;
+            --text-muted: #a78bfa;
+            --primary: #c4b5fd;
+            --primary-light: #4c1d95;
+            --secondary: #f0abfc;
+            --secondary-light: #3b2a4a;
+            --border: #4c1d95;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+            transition: var(--transition);
+        }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background-color: var(--nav-bg); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 70px;
+        }
+        
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); cursor: pointer; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
+        
+        .btn {
+            background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem;
+            border-radius: 20px; font-size: 0.9rem; cursor: pointer; font-weight: 700; transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); background: var(--secondary); }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--primary); box-shadow: none; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 120px 20px 60px; }
+        section { margin-bottom: 60px; opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+        section.visible { opacity: 1; transform: translateY(0); }
+        h2 { font-size: 2rem; margin-bottom: 2rem; position: relative; display: inline-block; color: var(--primary); }
+        h2::after { content: ""; position: absolute; left: 0; bottom: -10px; width: 60%; height: 4px; background-color: var(--secondary); border-radius: 4px; }
+
+        .card { background: var(--card-bg); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: var(--transition); }
+        .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-5px); }
+
+        #hero { 
+            background-image: url('美照2.jpg'), url('美照3.jpg');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-repeat: no-repeat, no-repeat;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 60px;
+            background-color: var(--primary-light);
+        }
+        #hero::before {
+            content: ""; position: absolute; inset: 0;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 0;
+        }
+        [data-theme="dark"] #hero::before {
+            background: rgba(46, 35, 64, 0.85);
+        }
+
+        .hero-wrap { 
+            display: flex; align-items: center; gap: 40px; 
+            position: relative; z-index: 1;
+        }
+        
+        .avatar {
+            width: 160px; height: 160px; border-radius: 50%;
+            background: var(--card-bg);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            border: 8px solid var(--secondary-light); box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .avatar img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            object-position: 50% 20%;
+        }
+        
+        .hero-content { width: 100%; }
+        .hero-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .hero-subtitle { font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-bottom: 30px; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .badge { background: var(--secondary-light); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border); }
+        .hero-actions { display: flex; gap: 20px; }
+
+        #stats .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .stat-card { text-align: center; padding: 40px 20px; }
+        .stat-card h3 { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; }
+        .stat-card p { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+
+        .tabs-container { position: relative; }
+        .tabs-header { display: flex; border-bottom: 3px solid var(--primary-light); margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { background: transparent; border: none; padding: 15px 25px; font-size: 1.1rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); position: relative; }
+        .tab-btn:hover { color: var(--primary); }
+        .tab-btn.active { color: var(--primary); }
+        .tab-btn.active::after { content: ""; position: absolute; bottom: -3px; left: 0; width: 100%; height: 4px; background: var(--primary); border-radius: 4px; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-item::before { content: ""; position: absolute; left: -36px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--secondary); border: 3px solid var(--bg); }
+        .timeline-time { font-size: 0.9rem; color: var(--secondary); font-weight: 700; margin-bottom: 5px; }
+        .timeline-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 5px; color: var(--text-main); }
+        .timeline-subtitle { font-size: 1rem; color: var(--primary); margin-bottom: 15px; }
+        .timeline-desc ul { padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; }
+        .timeline-desc li { margin-bottom: 8px; }
+
+        .grid-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .project-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--primary); }
+        .project-time { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+        .project-desc { font-size: 0.95rem; margin-bottom: 15px; color: var(--text-main); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .skill-cat { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .skill-cat::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+        .skill-bar { margin-bottom: 15px; }
+        .skill-bar span { font-size: 0.95rem; display: block; margin-bottom: 5px; font-weight: 600; }
+        .bar-bg { height: 10px; background-color: var(--primary-light); border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 10px; transition: width 1s ease; }
+
+        .edu-box { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .edu-item { padding: 20px; }
+        .edu-item h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
+        .edu-time { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px; }
+        .edu-desc { font-size: 0.95rem; color: var(--text-main); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            aspect-ratio: 4/3;
+            background-color: var(--primary-light);
+            border: 2px solid transparent;
+        }
+        .gallery-item:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-top: 15px;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+        .pdf-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+        #backToTop { position: fixed; bottom: 30px; right: 30px; background-color: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; border: none; font-size: 1.2rem; cursor: pointer; display: none; box-shadow: var(--shadow); transition: var(--transition); }
+        #backToTop:hover { background-color: var(--secondary); transform: translateY(-5px); }
+
+        @media print {
+            header, #backToTop, .header-actions, .hero-actions { display: none !important; }
+            body { background-color: #fff; color: #000; padding-top: 0; }
+            main { padding: 20px; max-width: 100%; }
+            section { opacity: 1 !important; transform: none !important; margin-bottom: 20px; }
+            .card { box-shadow: none; border: 1px solid #eee; }
+            .tab-btn { background: #eee; color: #000; border: 1px solid #ccc; margin-right: 5px; }
+            .tab-content { display: block !important; margin-bottom: 20px; }
+            .tab-btn.active::after { display: none; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            #hero { background-image: none !important; background-color: #faf5ff !important; }
+            #hero::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-wrap { flex-direction: column; text-align: center; }
+            .hero-title { font-size: 2.5rem; }
+            .edu-box { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="window.scrollTo(0,0)">陈佳妮✨</div>
+        <nav class="nav-links">
+            <a href="#hero">首页</a>
+            <a href="#stats">成果</a>
+            <a href="#experience">经历</a>
+            <a href="#projects">项目</a>
+            <a href="#skills">技能</a>
+            <a href="#education">教育</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+            <button class="btn" onclick="window.print()">🖨️ 打印</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="section visible">
+            <div class="hero-wrap">
+                <div class="avatar">
+                    <img src="美照.jpg" alt="陈佳妮头像" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%23a78bfa\'/><text x=\'50\' y=\'55\' font-size=\'40\' text-anchor=\'middle\' fill=\'white\'>陈</text></svg>'">
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">陈佳妮</h1>
+                    <p class="hero-subtitle">物理学（量子科技创新班）本科生 | 资深家教 | 中国舞演员</p>
+                    <p style="margin-bottom: 30px;">兼具理科生的严谨逻辑与文科生的细腻审美，是一位耐心细致、多才多艺的优秀青年。</p>
+                    <div class="hero-badges" id="heroBadges"></div>
+                    <div class="hero-actions">
+                        <button class="btn" onclick="copyEmail()">📧 复制邮箱</button>
+                        <a href="tel:15899966535"><button class="btn btn-outline">📞 拨打电话</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats">
+            <h2>亮点成果</h2>
+            <div class="grid-stats" id="statsGrid"></div>
+        </section>
+
+        <section id="experience">
+            <h2>工作与实习经历</h2>
+            <div class="tabs-container">
+                <div class="tabs-header" role="tablist" aria-label="经历分类">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-exp">社会实践</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-vol">校园与志愿</button>
+                </div>
+                <div id="tab-exp" class="tab-content active" role="tabpanel">
+                    <div class="timeline" id="timelineExp"></div>
+                </div>
+                <div id="tab-vol" class="tab-content" role="tabpanel">
+                    <div class="timeline" id="timelineVol"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>项目经验</h2>
+            <div class="grid-projects" id="projectsGrid"></div>
+        </section>
+
+        <section id="skills">
+            <h2>技能矩阵</h2>
+            <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <section id="education">
+            <h2>教育与证书</h2>
+            <div class="edu-box" id="eduContainer"></div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 陈佳妮. 保留所有权利。<br>
+        最近更新时间：2026年8月
+    </footer>
+
+    <button id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        const resume = {
+            name: "陈佳妮",
+            heroBadges: ["物理/化学/政治组合", "高考611分", "中国舞七级", "AI训练师", "资深家教"],
+            stats: [
+                { value: "611", label: "高考总分" },
+                { value: "4", label: "位学生辅导" },
+                { value: "100+", label: "累计辅导时长" },
+                { value: "80+", label: "志愿服务时长" }
+            ],
+            experience: [
+                {
+                    tab: "exp",
+                    time: "2025.07 - 2026.06",
+                    title: "资深家庭辅导导师",
+                    subtitle: "自由职业",
+                    points: [
+                        "精准辅导：独立负责4位学生（语数英），覆盖准初一、准高三及高二升高三关键节点，累计时长超100小时。",
+                        "定制方案：深度分析学情痛点，量身定制提升计划，预估单科成绩提升15%-30%。",
+                        "心理疏导：以平和的性格进行学习规划与心理疏导，协助建立自信，家长满意度达100%。"
+                    ]
+                },
+                {
+                    tab: "vol",
+                    time: "2022.09 - 2024.08",
+                    title: "社区志愿者",
+                    subtitle: "冰冰团队流浪猫基地",
+                    points: [
+                        "环境维护：定期进行基地卫生清扫、猫舍消毒及杂草清理，累计超80小时，有效改善基地环境。",
+                        "团队协作：协助组织线下公益活动，对接社区资源，成功提升公益项目整体执行效率。"
+                    ],
+                    images: ["冰冰团队志愿活动.jpg"]
+                }
+            ],
+            projects: [
+                {
+                    name: "张爱玲作品阅读分享课",
+                    time: "2025.03 - 2025.05 | 项目负责人",
+                    desc: "独立策划并进行深度文学剖析，自主设计制作PPT，成功引导师生互动，提升文学鉴赏能力，获得师生一致好评。",
+                    pptLink: "张爱玲1.ppt"
+                },
+                {
+                    name: "拓展化学元素周期表课题",
+                    time: "2024.11 - 2024.12 | 核心成员",
+                    desc: "主导资料搜集与整合，结合视觉化图表与交互讲解，将复杂理论转化为通俗内容，大幅提升课题完成度与理解效率。"
+                },
+                {
+                    name: "舞台艺术与演出项目",
+                    time: "2023.09 - 2025.12 | 核心舞蹈演员",
+                    desc: "参与生物学奥赛闭幕式《淡妆浓抹总相宜》及第37届体艺节《一针一线绣芳华》，在密集排练中保持高配合度，并在高规格舞台完美呈现，助力团队获满堂彩。",
+                    images: ["淡妆浓抹总相宜.jpg", "芳华.jpg", "竞赛闭幕式.jpg", "一针一线绣芳华.jpg"]
+                }
+            ],
+            skills: [
+                {
+                    cat: "学科与教学能力",
+                    items: [
+                        { name: "物理/化学/政治分析与教学", level: 95 },
+                        { name: "需求分析与定制方案", level: 85 }
+                    ]
+                },
+                {
+                    cat: "专业技能与艺术",
+                    items: [
+                        { name: "Office高级排版与PPT制作", level: 90 },
+                        { name: "人工智能训练师（初级）", level: 75 },
+                        { name: "中国舞（四至七级）", level: 92 }
+                    ]
+                }
+            ],
+            education: [
+                {
+                    school: "深圳大学",
+                    degree: "物理学（量子科技创新班） · 本科",
+                    time: "2026.09 - 2030.06（预期）",
+                    desc: "以高考总分611分（物化政组合）录取，具备扎实理科思维与交叉背景。"
+                },
+                {
+                    school: "石门中学",
+                    degree: "高中",
+                    time: "2023.09 - 2026.06",
+                    desc: "担任学习委员/卫生委员，多次获期末物理类前150名，抗压及统筹能力强。",
+                    images: ["毕业证.jpg"]
+                }
+            ],
+            // 修正：将图片路径修改为用户指定的"阿里巴巴AI智能训练师（初级）.png"
+            awards: [
+                { name: "2020-2021年度“南海区优秀学生”", img: "南海区优秀学生.jpg" },
+                { name: "2021年南海区初中数学高阶思维素养抽测三等奖", img: "数学思维能力竞赛.jpg" },
+                { name: "2019-2020年度“南海区优秀学生干部”", img: "" },
+                { name: "期末考试平行班【物理类】前150名 & 最大进步金牌", img: "石门中学奖牌.jpg" },
+                { name: "“加强国防教育，种强国科技梦”结业证书", img: "综合实践证书.jpg" },
+                { name: "阿里巴巴“人工智能训练师（初级）”技能认证", img: "阿里巴巴AI智能训练师（初级）.png" },
+                { name: "中国舞等级考试四级至七级证书", img: "" },
+                { name: "石门中学奖状", img: "石门中学奖状.jpg" }
+            ]
+        };
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            document.getElementById('themeBtn').innerText = next === 'light' ? '🌙' : '☀️';
+        }
+
+        const emailUser = 'zazazadu';
+        const emailDomain = 'qq.com';
+
+        function copyEmail() {
+            const fullEmail = `${emailUser}@${emailDomain}`;
+            navigator.clipboard.writeText(fullEmail).then(() => {
+                alert(`邮箱 ${fullEmail} 已复制到剪贴板！`);
+            }).catch(() => alert(`复制失败，请手动复制：${fullEmail}`));
+        }
+
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+            document.querySelectorAll('section').forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) sec.classList.add('visible');
+            });
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const svgPlaceholder = (txt) => `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='150'><rect width='100%' height='100%' fill='%23f3e8ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23a78bfa'>${txt}</text></svg>`;
+
+        function renderContent() {
+            document.getElementById('heroBadges').innerHTML = resume.heroBadges.map(b => `<span class="badge">${b}</span>`).join('');
+            document.getElementById('statsGrid').innerHTML = resume.stats.map(s => `
+                <div class="card stat-card">
+                    <h3>${s.value}</h3>
+                    <p>${s.label}</p>
+                </div>
+            `).join('');
+
+            const renderTimeline = (items) => items.map(e => `
+                <div class="timeline-item">
+                    <div class="timeline-time">${e.time}</div>
+                    <div class="timeline-title">${e.title}</div>
+                    <div class="timeline-subtitle">${e.subtitle}</div>
+                    <div class="timeline-desc"><ul>${e.points.map(p => `<li>${p}</li>`).join('')}</ul></div>
+                    ${e.images && e.images.length ? `
+                        <div class="gallery-grid">
+                            ${e.images.map(img => `
+                                <div class="gallery-item">
+                                    <img src="${img}" alt="${e.title}" onerror="this.src='${svgPlaceholder('图片加载失败')}'">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('timelineExp').innerHTML = renderTimeline(resume.experience.filter(e => e.tab === 'exp'));
+            document.getElementById('timelineVol').innerHTML = renderTimeline(resume.experience.filter(e => e.tab === 'vol'));
+
+            document.getElementById('projectsGrid').innerHTML = resume.projects.map(p => `
+                <div class="card project-card">
+                    <h3>${p.name}</h3>
+                    <div class="project-time">${p.time}</div>
+                    <div class="project-desc">${p.desc}</div>
+                    ${p.images && p.images.length ? `
+                        <div class="gallery-grid">
+                            ${p.images.map(img => `
+                                <div class="gallery-item">
+                                    <img src="${img}" alt="${p.name}" onerror="this.src='${svgPlaceholder('图片加载失败')}'">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    ${p.pptLink ? `
+                        <a href="${p.pptLink}" target="_blank" class="pdf-link">📄 查看 PPT 作品</a>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('skillsGrid').innerHTML = resume.skills.map(s => `
+                <div class="card">
+                    <div class="skill-cat">${s.cat}</div>
+                    ${s.items.map(item => `
+                        <div class="skill-bar">
+                            <span>${item.name}</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: ${item.level}%" data-width="${item.level}"></div></div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+
+            const eduHtml = resume.education.map(e => `
+                <div class="card edu-item">
+                    <h3>${e.school}</h3>
+                    <div class="edu-time">${e.degree} | ${e.time}</div>
+                    <div class="edu-desc">${e.desc}</div>
+                    ${e.images && e.images.length ? `
+                        <div class="gallery-grid">
+                            ${e.images.map(img => `
+                                <div class="gallery-item">
+                                    <img src="${img}" alt="毕业证" onerror="this.src='${svgPlaceholder('图片加载失败')}'">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            const awardHtml = `
+                <div class="card edu-item" style="grid-column: span 2;">
+                    <h3>获奖与证书</h3>
+                    <ul style="padding-left: 20px; color: var(--text-muted); list-style: none;">
+                        ${resume.awards.map(a => `
+                            <li style="margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="font-weight: 600;">${a.name}</span>
+                                    ${a.img ? `
+                                        <img src="${a.img}" alt="${a.name}" style="max-height: 40px; border-radius: 8px; cursor: pointer; box-shadow: var(--shadow);" onclick="window.open('${a.img}')" onerror="this.style.display='none'">
+                                    ` : ''}
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('eduContainer').innerHTML = eduHtml + awardHtml;
+
+            setTimeout(() => {
+                document.querySelectorAll('.bar-fill').forEach(bar => bar.style.width = bar.getAttribute('data-width') + '%');
+            }, 100);
+        }
+
+        function setupTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            function activateTab(index) {
+                tabBtns.forEach((btn, i) => {
+                    btn.classList.toggle('active', i === index);
+                    btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+                });
+                tabContents.forEach((content, i) => content.classList.toggle('active', i === index));
+            }
+
+            tabBtns.forEach((btn, index) => {
+                btn.addEventListener('click', () => activateTab(index));
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const newIndex = e.key === 'ArrowRight' ? (index + 1) % tabBtns.length : (index - 1 + tabBtns.length) % tabBtns.length;
+                        tabBtns[newIndex].focus();
+                        activateTab(newIndex);
+                    }
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent();
+            setupTabs();
+        });
+    </script>
+</body>
+</html>
